@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: Brilliant Blues with Yellow/Gold Accent (#003554, #006494, #0582CA, #00A6FB, #F7B801) -->
+<!-- Application Structure Plan: A single-page, scrollable narrative SPA. Structure: Hero, Principles (interactive cards), Tech Stack (interactive tabs/buttons revealing different content blocks), Smart Factory in Action (visualizations), and Security/Conclusion. This thematic flow is more engaging for educational content than a rigid dashboard, guiding the user through the concepts from foundational to applied. Interactivity is focused on revealing information on-demand (tech tabs) and exploring data (chart tooltips) to keep the user engaged. -->
+<!-- Visualization & Content Choices:
+- Principles: Goal: Organize. Method: HTML/CSS cards with icons. Justification: Clear, scannable separation of core concepts.
+- Big Data Impact: Goal: Compare. Viz: Bar Chart (Chart.js/Canvas). Justification: Effectively compares the impact across different business areas mentioned in the text.
+- ML Process: Goal: Organize. Method: HTML/CSS Flow Diagram. Justification: Visually simplifies the complex Data->Analysis->Action loop described.
+- Digital Twin Benefits: Goal: Compare (proportions). Viz: Donut Chart (Chart.js/Canvas). Justification: Ideal for showing the composition of benefits in a visually appealing way.
+- Cybersecurity Priorities: Goal: Rank/Compare. Viz: Horizontal Bar Chart (Chart.js/Canvas). Justification: Clearly ranks the importance of different security measures, easy to read labels.
+- Confirmation: All diagrams are HTML/CSS. All charts use Chart.js on Canvas. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indústria 4.0: Um Mergulho Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 24rem; /* h-96 */
+            max-height: 450px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 20rem; /* sm:h-80 */
+            }
+        }
+         @media (min-width: 768px) {
+            .chart-container {
+                height: 24rem; /* md:h-96 */
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold text-[#003554]">Indústria 4.0</div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#principles" class="text-gray-600 hover:text-[#0582CA] transition">Princípios</a>
+                    <a href="#technologies" class="text-gray-600 hover:text-[#0582CA] transition">Tecnologias</a>
+                    <a href="#application" class="text-gray-600 hover:text-[#0582CA] transition">Aplicação</a>
+                    <a href="#security" class="text-gray-600 hover:text-[#0582CA] transition">Segurança</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center my-12 md:my-20">
+            <h1 class="text-4xl md:text-6xl font-black text-[#003554]">A Quarta Revolução Industrial</h1>
+            <p class="text-lg md:text-xl text-[#006494] mt-4 max-w-3xl mx-auto">Uma aplicação interativa para explorar os conceitos, tecnologias e impactos que estão moldando o futuro da manufatura.</p>
+        </header>
+        
+        <section id="principles" class="my-16 md:my-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-[#003554] mb-4">Os Pilares da Indústria 4.0</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Quatro princípios de design formam a base da fábrica inteligente, permitindo um novo nível de eficiência e flexibilidade.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="text-6xl mb-4 text-[#00A6FB]">🔄</div>
+                    <h3 class="text-xl font-bold text-[#003554] mb-2">Interoperabilidade</h3>
+                    <p class="text-gray-600 text-sm">A capacidade de sistemas ciberfísicos (máquinas, robôs), humanos e Fábricas Inteligentes se conectarem e comunicarem entre si através da Internet das Coisas (IoT).</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="text-6xl mb-4 text-[#00A6FB]">🧩</div>
+                    <h3 class="text-xl font-bold text-[#003554] mb-2">Modularidade</h3>
+                    <p class="text-gray-600 text-sm">Sistemas de produção flexíveis que se adaptam a requisitos variáveis. Módulos podem ser adicionados ou trocados com facilidade, permitindo a fabricação de produtos personalizados.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="text-6xl mb-4 text-[#00A6FB]">⚙️</div>
+                    <h3 class="text-xl font-bold text-[#003554] mb-2">Descentralização</h3>
+                    <p class="text-gray-600 text-sm">Sistemas ciberfísicos tomam decisões de forma autônoma. As máquinas podem resolver problemas e operar localmente, aumentando a agilidade e a resiliência da produção.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="text-6xl mb-4 text-[#00A6FB]">🌿</div>
+                    <h3 class="text-xl font-bold text-[#003554] mb-2">Sustentabilidade</h3>
+                    <p class="text-gray-600 text-sm">Otimização do uso de energia e recursos em todo o ciclo de vida do produto, promovendo segurança no trabalho e menor impacto ambiental e social.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="technologies" class="my-16 md:my-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-[#003554] mb-4">Tecnologias Habilitadoras</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Explore as tecnologias que impulsionam a Indústria 4.0. Clique em uma categoria para visualizar suas aplicações e impacto.</p>
+            
+            <div class="flex justify-center flex-wrap gap-2 mb-8" id="tech-selector">
+                <button data-tech="data-ai" class="tech-btn bg-[#006494] text-white py-2 px-5 rounded-full font-semibold transition">Dados & IA</button>
+                <button data-tech="reality" class="tech-btn bg-white text-gray-700 py-2 px-5 rounded-full font-semibold transition border border-gray-300">Realidade Digital</button>
+            </div>
+
+            <div id="tech-content" class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <div id="data-ai-content" class="tech-panel">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold text-[#003554] mb-4">Big Data & Inteligência Artificial</h3>
+                            <p class="text-gray-600 mb-6">O verdadeiro poder da Indústria 4.0 não está em coletar dados, mas em extrair insights valiosos deles. Algoritmos de Machine Learning (ML) analisam enormes volumes de dados (Big Data) para identificar padrões, prever falhas e otimizar a produção de forma autônoma.</p>
+                             <div class="space-y-4">
+                                <div class="p-4 bg-slate-100 rounded-lg">
+                                    <h4 class="font-bold text-[#0582CA]">Manutenção Preditiva</h4>
+                                    <p class="text-sm">Sensores e ML preveem falhas em equipamentos antes que ocorram, evitando paradas não planejadas.</p>
+                                </div>
+                                <div class="p-4 bg-slate-100 rounded-lg">
+                                    <h4 class="font-bold text-[#0582CA]">Otimização de Processos</h4>
+                                    <p class="text-sm">IA ajusta parâmetros de máquinas em tempo real para maximizar a eficiência e a qualidade.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                             <canvas id="bigDataChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div id="reality-content" class="tech-panel hidden">
+                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                             <h3 class="text-2xl font-bold text-[#003554] mb-4">Realidade Aumentada, Virtual e Simulação</h3>
+                            <p class="text-gray-600 mb-6">Tecnologias imersivas criam uma ponte entre os mundos físico e digital. Elas revolucionam o treinamento, a manutenção e o planejamento da produção.</p>
+                             <div class="flex divide-x divide-gray-200 bg-slate-100 rounded-lg p-4">
+                                <div class="w-1/2 pr-4 text-center">
+                                    <h4 class="font-bold text-[#0582CA]">Realidade Aumentada (RA)</h4>
+                                    <p class="text-sm">Sobrepõe informações digitais (manuais, dados) no campo de visão do operador para auxiliar em tarefas complexas.</p>
+                                </div>
+                                <div class="w-1/2 pl-4 text-center">
+                                    <h4 class="font-bold text-[#0582CA]">Realidade Virtual (RV)</h4>
+                                    <p class="text-sm">Cria ambientes 100% digitais para simular linhas de produção e treinar operadores em um ambiente seguro e controlado.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                             <canvas id="realityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="application" class="my-16 md:my-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-[#003554] mb-4">A Fábrica Inteligente em Ação</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">A combinação de princípios e tecnologias culmina no conceito de Gêmeo Digital, uma réplica virtual que otimiza todo o ciclo de vida do produto.</p>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="chart-container">
+                         <canvas id="digitalTwinChart"></canvas>
+                    </div>
+                     <div>
+                        <h3 class="text-2xl font-bold text-[#003554] mb-4">O Poder do Gêmeo Digital</h3>
+                        <p class="text-gray-600 mb-6">Um Gêmeo Digital é um modelo virtual dinâmico de um produto, processo ou sistema físico. Alimentado por dados de sensores em tempo real, ele permite simular, prever e otimizar o desempenho no mundo real sem interromper a produção, reduzindo custos e acelerando a inovação.</p>
+                        <div class="relative border-l-2 border-[#00A6FB] pl-6 space-y-8">
+                            <div class="relative">
+                                <div class="absolute -left-[1.6rem] top-1.5 w-4 h-4 bg-[#006494] rounded-full border-4 border-white"></div>
+                                <h4 class="font-bold">Design & Prototipagem</h4>
+                                <p class="text-sm text-gray-600">Testar milhares de variações de um produto virtualmente antes de construir um protótipo físico.</p>
+                            </div>
+                             <div class="relative">
+                                <div class="absolute -left-[1.6rem] top-1.5 w-4 h-4 bg-[#006494] rounded-full border-4 border-white"></div>
+                                <h4 class="font-bold">Planejamento da Produção</h4>
+                                <p class="text-sm text-gray-600">Simular o layout da fábrica e o fluxo de produção para identificar gargalos e otimizar a eficiência.</p>
+                            </div>
+                             <div class="relative">
+                                <div class="absolute -left-[1.6rem] top-1.5 w-4 h-4 bg-[#006494] rounded-full border-4 border-white"></div>
+                                <h4 class="font-bold">Operação & Manutenção</h4>
+                                <p class="text-sm text-gray-600">Monitorar a saúde do equipamento em tempo real e prever necessidades de manutenção.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="security" class="my-16 md:my-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-[#003554] mb-4">O Desafio Crítico: Cibersegurança</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">A hiperconectividade da Indústria 4.0 expande a superfície de ataque, tornando a segurança cibernética uma prioridade absoluta para proteger dados, processos e a integridade física da produção.</p>
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                     <div>
+                        <h3 class="text-2xl font-bold text-[#003554] mb-4">Vulnerabilidades e Consequências</h3>
+                        <p class="text-gray-600 mb-6">Desde equipamentos desatualizados até dispositivos IoT mal configurados, cada ponto de conexão é uma porta de entrada potencial. Os ataques podem resultar em roubo de propriedade intelectual, paralisação da produção ou até sabotagem de produtos.</p>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start p-3 bg-red-50 text-red-800 rounded-lg">
+                                <span class="font-bold text-lg mr-3">⚠️</span> 
+                                <div><strong>Roubo de Informação:</strong> Vazamento de projetos, dados de clientes e segredos comerciais.</div>
+                            </div>
+                            <div class="flex items-start p-3 bg-red-50 text-red-800 rounded-lg">
+                                <span class="font-bold text-lg mr-3">⚠️</span> 
+                                <div><strong>Danos ao Sistema:</strong> Ataques de ransomware que paralisam operações exigindo resgate.</div>
+                            </div>
+                            <div class="flex items-start p-3 bg-red-50 text-red-800 rounded-lg">
+                                <span class="font-bold text-lg mr-3">⚠️</span> 
+                                <div><strong>Danos ao Produto:</strong> Alteração maliciosa de parâmetros que compromete a qualidade e segurança.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                         <canvas id="securityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto py-8 px-4 text-center text-gray-600">
+             <p>A Indústria 4.0 representa uma mudança de paradigma. A convergência dos mundos físico e digital está criando fábricas mais inteligentes, eficientes e sustentáveis, exigindo uma nova geração de profissionais para liderar esta transformação.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const techButtons = document.querySelectorAll('.tech-btn');
+            const techPanels = document.querySelectorAll('.tech-panel');
+
+            techButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTech = button.dataset.tech;
+
+                    techButtons.forEach(btn => {
+                        btn.classList.remove('bg-[#006494]', 'text-white');
+                        btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                    });
+
+                    button.classList.add('bg-[#006494]', 'text-white');
+                    button.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                    
+                    techPanels.forEach(panel => {
+                        if (panel.id === `${targetTech}-content`) {
+                            panel.classList.remove('hidden');
+                        } else {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            function wrapLabel(str, maxWidth) {
+                if (typeof str !== 'string' || str.length <= maxWidth) {
+                    return str;
+                }
+                const words = str.split(' ');
+                let lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + ' ' + words[i]).length > maxWidth) {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    } else {
+                        currentLine += ' ' + words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+
+            const tooltipTitleCallback = {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            };
+            
+            const chartFont = {
+                family: 'Inter, sans-serif'
+            };
+
+            const bigDataChartCtx = document.getElementById('bigDataChart').getContext('2d');
+            new Chart(bigDataChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Melhora de Processos', 'Demanda Preditiva', 'Manutenção Preditiva', 'Controle de Qualidade'],
+                    datasets: [{
+                        label: 'Impacto nos Negócios',
+                        data: [85, 75, 95, 80],
+                        backgroundColor: ['#00A6FB', '#0582CA', '#006494', '#003554'],
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...tooltipTitleCallback,
+                        legend: { display: false },
+                        title: { 
+                            display: true, 
+                            text: 'Áreas de Impacto do Big Data & IA', 
+                            font: chartFont
+                        }
+                    },
+                    scales: {
+                        y: { ticks: { font: chartFont } },
+                        x: { ticks: { font: chartFont }, grid: { display: false } }
+                    }
+                }
+            });
+
+            const realityChartCtx = document.getElementById('realityChart').getContext('2d');
+            new Chart(realityChartCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Manutenção', 'Treinamento', 'Design de Produto', 'Controle de Qualidade', 'Planejamento'],
+                    datasets: [
+                        {
+                            label: 'Realidade Aumentada',
+                            data: [90, 70, 60, 80, 50],
+                            fill: true,
+                            backgroundColor: 'rgba(5, 130, 202, 0.2)',
+                            borderColor: '#0582CA',
+                            pointBackgroundColor: '#0582CA',
+                        }, {
+                            label: 'Realidade Virtual',
+                            data: [40, 95, 85, 30, 90],
+                            fill: true,
+                            backgroundColor: 'rgba(247, 184, 1, 0.2)',
+                            borderColor: '#F7B801',
+                            pointBackgroundColor: '#F7B801',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...tooltipTitleCallback,
+                        title: { 
+                            display: true, 
+                            text: 'Aplicação de RA vs. RV por Área', 
+                            font: chartFont
+                        },
+                        legend: { labels: { font: chartFont } }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.1)' },
+                            pointLabels: { font: chartFont },
+                            ticks: { backdropColor: 'white', font: chartFont }
+                        }
+                    }
+                }
+            });
+
+            const digitalTwinChartCtx = document.getElementById('digitalTwinChart').getContext('2d');
+            new Chart(digitalTwinChartCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Redução de Custos Operacionais', 'Otimização de Processos', 'Aceleração de Inovação', 'Aumento da Qualidade'],
+                    datasets: [{
+                        label: 'Benefícios',
+                        data: [40, 30, 15, 15],
+                        backgroundColor: ['#003554', '#006494', '#0582CA', '#00A6FB'],
+                        borderColor: '#fff',
+                        borderWidth: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        ...tooltipTitleCallback,
+                        title: { 
+                            display: true, 
+                            text: 'Benefícios do Gêmeo Digital', 
+                            font: chartFont
+                        },
+                         legend: { 
+                             position: 'bottom', 
+                             labels: { font: chartFont } 
+                        }
+                    }
+                }
+            });
+            
+            const securityChartCtx = document.getElementById('securityChart').getContext('2d');
+            const securityLabelsRaw = ['Criptografia Forte & Senhas', 'Segmentação de Rede (Firewalls)', 'Sistemas de Detecção de Intrusão', 'Gestão de Atualizações (Patching)', 'Treinamento de Colaboradores'];
+            const securityLabels = securityLabelsRaw.map(label => wrapLabel(label, 20));
+            new Chart(securityChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: securityLabels,
+                    datasets: [{
+                        label: 'Nível de Criticidade',
+                        data: [95, 90, 80, 85, 75],
+                        backgroundColor: ['#003554', '#006494', '#0582CA', '#00A6FB', '#F7B801'],
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                     plugins: {
+                        ...tooltipTitleCallback,
+                        legend: { display: false },
+                        title: { 
+                            display: true, 
+                            text: 'Medidas de Defesa Cibernética por Prioridade', 
+                            font: chartFont
+                        }
+                    },
+                    scales: {
+                        x: { 
+                            beginAtZero: true, 
+                            max: 100,
+                            ticks: { font: chartFont }
+                        },
+                        y: { ticks: { font: chartFont }, grid: { display: false } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
